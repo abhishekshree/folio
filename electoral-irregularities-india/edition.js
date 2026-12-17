@@ -18,15 +18,15 @@ const edition = {
     "story": [
       {
         "title": "Are close elections a coin flip?",
-        "text": "In 2019 the BJP won 41 of the 59 Indian parliamentary seats decided by a margin of 0.05 or less. If near-ties were coin flips, that run - 69% - would be a near miracle: the chance of 41 or more heads in 59 fair tosses is under 0.2%."
+        "text": "In 2019 the BJP won 41 of the 59 parliamentary seats decided by a margin of 0.05 or less. If near-ties were coin flips, that 69% run would be a near miracle: 41 or more heads in 59 fair tosses has probability under 0.2%."
       },
       {
         "title": "A jump at zero leaves a fingerprint.",
-        "text": "Shift every close race toward a party and the whole distribution moves; nothing special happens at zero. But a party that knows which races it is about to lose, and pulls only those over the line, leaves a jump in the density of its win margin right at zero. In 2019 the BJP showed a relative jump of $\\rho(0)=3.34$ (Finding 2), unlike any national election since 1977."
+        "text": "Shift every close race toward a party and the whole distribution moves, with nothing special at zero. A party that knows which races it is about to lose, and pulls only those over the line, leaves a jump in the density of its win margin at zero. In 2019 the BJP showed a relative jump of $\\rho(0)=3.34$ (Finding 2), unlike any national election since 1977."
       },
       {
         "title": "The evidence fits manipulation.",
-        "text": "Barely won seats had slower voter-list growth, more turnout revisions, more pliable counting observers and a weaker Muslim-share penalty. Visits and rallies showed no jump. The tests do not prove fraud, and the 9 to 18 excess wins fall short of the BJP's 31-seat majority margin - but the capability was there."
+        "text": "Barely won seats had slower voter-list growth, more turnout revisions, more pliable counting observers and a weaker Muslim-share penalty, while visits and rallies showed no jump. The tests do not prove fraud, and the 9 to 18 excess wins fall short of the BJP's 31-seat majority margin, but the capability was there."
       }
     ]
   },
@@ -67,9 +67,9 @@ const edition = {
       "to": 575.3,
       "layout": "theorem",
       "result": "d_margin",
-      "takeaway": "If close races split fairly, the density of win margins is smooth at zero. A jump at zero means one side is winning more near-ties than it loses.",
-      "intro": "In a fair election, a seat decided by a handful of votes is a coin flip: conditional on the race being close, either leading party should win about half the time. If one party instead wins far more near-ties than it loses, its win margins pile up just to the right of zero and thin out to the left. The McCrary density test looks for exactly that jump at zero [63, 19].",
-      "answer": "The running variable is each party's win margin: negative when it lost, positive when it won, so zero is the point where a seat changes hands. Definition 1 makes this precise. If the density of the margin is smooth at zero, close races split fairly; a jump means close victories are concentrated on one side."
+      "takeaway": "A fair split gives a smooth density at zero; a jump means one side wins more near-ties than it loses.",
+      "intro": "A seat decided by a handful of votes is a coin flip: among close races, each leading party should win about half. If one side instead wins far more near-ties than it loses, its win margins pile up just right of zero and thin out to the left. The McCrary density test looks for exactly that jump [63, 19].",
+      "answer": "The running variable is the party's win margin, negative when it lost and positive when it won, so zero is where a seat changes hands (Definition 1). A smooth density at zero means close races split fairly; a jump means close victories concentrate on one side."
     },
     {
       "key": "jump",
@@ -82,8 +82,8 @@ const edition = {
       "layout": "theorem",
       "result": "f1_jump",
       "takeaway": "Close races in 2019 broke toward the BJP far more often than a fair coin allows.",
-      "intro": "Figure 1a plots the density of the BJP's win margin in 2019. Just to the right of zero the density jumps sharply (p = 0.03): conditional on a race being very close, the BJP was significantly more likely to win it than to lose it. No such jump appears for the BJP in 2014 (p = 0.74) or for the INC in 2014 (p = 0.71).",
-      "answer": "The raw counts agree. Among the 59 seats decided by 0.05 of vote share or less, the BJP won 41, or 69%, where a fair split would give about half; the chance of 41 or more wins in 59 fair tosses is under 0.2%. In tighter bands its win share is 74%, and the even-split null is rejected at p < 0.01 in every band (Finding 1). In 2014, 2009 and 2004 the corresponding shares were 60%, 51% and 59%, none significantly different from half. The rest of the paper asks what produced the 2019 jump."
+      "intro": "Figure 1a plots the density of the BJP's 2019 win margin. Just right of zero it jumps sharply (p = 0.03): in very close races the BJP was significantly more likely to win than lose. No such jump appears for the BJP in 2014 (p = 0.74) or the INC in 2014 (p = 0.71).",
+      "answer": "The raw counts agree. Of the 59 seats decided by 0.05 or less, the BJP won 41 (69%) where a fair split gives about half; 41 or more wins in 59 fair tosses has probability under 0.2%. Tighter bands give 74%, and the even-split null is rejected at p < 0.01 throughout (Finding 1). In 2014, 2009 and 2004 the shares were 60%, 51% and 59%, none significantly different from half. What produced the 2019 jump?"
     },
     {
       "key": "rare",
@@ -96,10 +96,10 @@ const edition = {
       "layout": "theorem",
       "result": "f2_rare",
       "takeaway": "Measured against the density just left of zero, the 2019 jump is the largest for either major party since 1977.",
-      "intro": "Raw jumps are hard to compare across elections: a year with many close races can look uneven even under fair coin flips. The paper therefore scales each jump by the density just left of zero, $\\rho(0)=\\Delta f(0)/f^-(0)$. It asks how many times higher the density is just right of zero than just left of it. Every general election since 1977 is compared on this scale.",
-      "answer": "At 3.34, the 2019 BJP value is the only statistically significant discontinuity for either major party across those 12 elections (Finding 2). The next highest, the BJP in 2004, is 2.07 and insignificant. Placebo cutoffs away from zero, histogram checks and simulations without sorting all put 2019 above the 99.5th percentile; across 40 national and state elections from 1985 to 2021, the mean is 0.14 and the standard deviation 0.92.",
+      "intro": "Raw jumps are hard to compare across elections: a year with many close races can look uneven even under fair flips. The paper therefore scales each jump by the left-hand density, $\\rho(0)=\\Delta f(0)/f^-(0)$: how many times higher the density is just right of zero than just left of it. Every general election since 1977 is compared on this scale.",
+      "answer": "At 3.34, the 2019 BJP value is the only significant discontinuity for either major party across those 12 elections (Finding 2); the next highest, BJP 2004, is 2.07 and insignificant. Placebo cutoffs, histogram checks and no-sorting simulations all put 2019 above the 99.5th percentile; across 40 national and state elections from 1985 to 2021 the mean is 0.14 and the SD 0.92.",
       "aside": {
-        "after": "It asks how many times higher the density is just right of zero than just left of it",
+        "after": "how many times higher the density is just right of zero than just left of it",
         "ask": "What does a jump of 3.34 mean for a near-tie?",
         "toy": true,
         "body": "In the paper's lottery model, a near-tie swings against the party on the thinner side with probability $p \\approx 1/(2+\\rho)$. With $\\rho=3.34$, $p \\approx 1/5.34 \\approx 0.19$: about one near-tie in five, instead of half."
@@ -116,8 +116,8 @@ const edition = {
       "layout": "theorem",
       "result": "f3_states",
       "takeaway": "The 2019 discontinuity is concentrated in states the BJP governed; elsewhere close races look normal.",
-      "intro": "An overall jump could mix very different states. Splitting constituencies by who governed their state in 2019, the two groups are of similar size. In states ruled by the BJP, the density of BJP win margins jumps sharply at zero; in states ruled by other parties, it barely moves.",
-      "answer": "In BJP-ruled states the relative jump is 4.74 at the reference bandwidth and 8.39 at the optimal one (p = 0.04); in other states it is below 1 and insignificant (Finding 3). History cautions that this is not a fixed state trait: the same BJP-ruled states show no jump in 2014 (p = 0.73). An apparent 2004 jump in non-BJP states comes from Karnataka and Maharashtra, where the BJP won 17 of 22 seats with margins under 0.05; assembly elections from 2019 to 2023 also show no jump. Both manipulation and stronger state-level party machinery remain possible."
+      "intro": "An overall jump could mix very different states. Splitting constituencies by who governed their state in 2019 (two groups of similar size), the density of BJP win margins jumps sharply at zero in BJP-ruled states and barely moves elsewhere.",
+      "answer": "In BJP-ruled states the relative jump is 4.74 at the reference bandwidth and 8.39 at the optimal one (p = 0.04 and 0.03); in other states it is below 1 and insignificant (Finding 3). This is not a fixed state trait: the same states show no jump in 2014 (p = 0.73). The apparent 2004 jump in non-BJP states comes from Karnataka and Maharashtra, where the BJP won 17 of 22 seats with margins under 0.05, and assembly elections from 2019 to 2023 show none. Manipulation and stronger state-level machinery both remain possible."
     },
     {
       "key": "control",
@@ -130,8 +130,8 @@ const edition = {
       "layout": "theorem",
       "result": "f4_control",
       "takeaway": "A jump at zero needs a party to know which close seats it is losing and move only those results.",
-      "intro": "What kind of behavior produces a jump exactly at zero? Suppose a party could predict which seats would be close and simply add votes in all of them. Every margin would shift right, the whole curve would slide, and the density at zero would barely change (Definition 2). A jump requires something sharper: helping only the seats it expects to narrowly lose, while leaving alone the ones it expects to narrowly win.",
-      "answer": "The paper calls this precise control over the win margin: knowing the outcome of a close race and adjusting it conditional on being behind [46, 91]. That describes a capability, not yet wrongdoing. It could come from manipulation - changing voter rolls, turnout or counts - or from better campaigning, such as the BJP's booth-level organization and local outreach after 2014 [47]. The next tests ask which mechanism fits.",
+      "intro": "What behavior produces a jump exactly at zero? If a party could predict which seats would be close and added votes in all of them, every margin would shift right, the whole curve would slide, and the density at zero would barely change (Definition 2). A jump needs something sharper: helping only the seats it expects to narrowly lose, and leaving alone those it expects to narrowly win.",
+      "answer": "The paper calls this precise control over the win margin: knowing the outcome of a close race and adjusting it conditional on being behind [46, 91]. It is a capability, not yet wrongdoing, and could come from manipulation (voter rolls, turnout, counts) or from better campaigning, such as the BJP's booth-level organization after 2014 [47]. The next tests ask which fits.",
       "aside": {
         "after": "the density at zero would barely change (Definition 2).",
         "ask": "Why doesn't helping every close seat produce a jump?",
@@ -150,8 +150,8 @@ const edition = {
       "layout": "theorem",
       "result": "f5_visits",
       "takeaway": "Voters in seats the BJP barely won did not report more party visits than voters in seats it barely lost.",
-      "intro": "If campaigning explained the jump, the BJP should have worked harder in seats it barely won than in seats it barely lost. The 2019 National Election Survey asked over 24,000 voters in 208 constituencies whether a candidate or party worker had visited their home in the past month. It recorded visits by the BJP and by other parties, allowing the same close-election comparison just either side of zero.",
-      "answer": "Reported BJP home visits show no jump: 0.03 in the full sample (SE 0.12) and 0.05 in BJP-ruled states (SE 0.30), both statistically indistinguishable from zero (Table 2). Visits by other parties also show no significant change. Nothing here suggests extra BJP doorstep campaigning in barely won seats."
+      "intro": "If campaigning explained the jump, the BJP should have worked harder in seats it barely won than in seats it barely lost. The 2019 National Election Survey asked over 24,000 voters in 208 constituencies whether a candidate or party worker had visited their home in the past month, separately for the BJP and other parties, allowing the same comparison just either side of zero.",
+      "answer": "Reported BJP home visits show no jump: 0.03 (SE 0.12) in the full sample, 0.05 (SE 0.30) in BJP-ruled states, both indistinguishable from zero; visits by other parties also show nothing significant (Table 2). No sign of extra BJP doorstep campaigning in barely won seats."
     },
     {
       "key": "media",
@@ -164,8 +164,8 @@ const edition = {
       "layout": "theorem",
       "result": "f6_media",
       "takeaway": "Rallies show no jump, and the one positive social-media signal comes from states the BJP did not rule - the opposite of where the anomaly sits.",
-      "intro": "Rallies and social media are the other visible campaign tools. In the 2019 survey, 22% of respondents attended a meeting or rally, and attendance shows no positive jump in barely won seats; it is negative in non-BJP states. On social media, only daily Facebook use significantly predicts voting for the BJP (0.035, p < 0.01; Appendix Table A6), as social-media effects have been documented in other campaigns [40, 89]. To measure campaigning by constituency, the paper estimates how much more likely daily Facebook users there were to vote for the BJP, after controls for gender, age and caste; call this premium $\\beta_p$.",
-      "answer": "Used as a proxy for social-media campaigning, $\\beta_p$ does jump overall, by 0.24. But the signal comes from states the BJP did not rule: the estimate is 0.27 to 0.30 there, against a small and insignificant 0.09 in BJP-ruled states (Appendix Table A7). That is the reverse of where the win-margin jump lives. Rallies are harder to hold under opposition state governments, so social media may have filled the gap there; either way, it cannot explain an anomaly concentrated in BJP-ruled states [90]."
+      "intro": "Rallies and social media are the other visible campaign tools. In the 2019 survey 22% attended a meeting or rally, with no positive jump in barely won seats (negative in non-BJP states). Only daily Facebook use significantly predicts voting for the BJP (0.035, p < 0.01; Appendix Table A6), as social-media effects have been found elsewhere [40, 89]. The paper therefore estimates, per constituency, how much more likely daily Facebook users were to vote for the BJP after controls for gender, age and caste; call this premium $\\beta_p$.",
+      "answer": "Used as a proxy for social-media campaigning, $\\beta_p$ does jump overall, by 0.24. But the signal comes from states the BJP did not rule: 0.27 to 0.30 there, against a small, insignificant 0.09 in BJP-ruled states (Appendix Table A7), the reverse of where the win-margin jump lives. Rallies are harder to hold under opposition governments, so social media may have filled that gap; either way it cannot explain an anomaly concentrated in BJP-ruled states [90]."
     },
     {
       "key": "rolls",
@@ -178,8 +178,8 @@ const edition = {
       "layout": "theorem",
       "result": "f7_rolls",
       "takeaway": "Electorate growth from 2014 to 2019 was about five points lower in seats the BJP barely won, and the shortfall was largest where many Muslim voters lived.",
-      "intro": "One way to alter an election is through the voter roll: removing names or adding them before polling day. The test asks whether growth of the electorate between 2014 and 2019 jumps at zero BJP win margin. Average growth was 0.10. If names were deleted in seats the BJP nearly lost, growth should be lower just to the right of zero; if party workers added supporters, it should be higher.",
-      "answer": "Growth is lower. At the optimal bandwidth the estimate is -0.05 (SE 0.02): five points less, half the average (Table 3). The fall is concentrated where the Muslim electorate share is above the median, at -0.07 (SE 0.03, p < 0.01), against -0.02 (SE 0.03) below the median; in BJP-ruled states the high-share estimate is -0.09 (SE 0.04). The gap between high- and low-share seats is suggestive (p = 0.109), not conclusive. Nothing similar appears in 2014 or in general elections from 1991 to 2004. The pattern fits deletions of mostly Muslim voters, though new registrations cannot be ruled out."
+      "intro": "One way to alter an election is through the voter roll: removing names or adding them before polling day. The test asks whether growth of the electorate from 2014 to 2019 jumps at zero BJP win margin (average growth 0.10). If names were deleted in seats the BJP nearly lost, growth should be lower just right of zero; if workers added supporters, higher.",
+      "answer": "Growth is lower: -0.05 (SE 0.02) at the optimal bandwidth, five points or half the average (Table 3). The fall concentrates where the Muslim electorate share is above the median, -0.07 (SE 0.03), against -0.02 (SE 0.03) below it; in BJP-ruled states the high-share estimate is -0.09 (SE 0.04). The high-low gap is suggestive (p = 0.109), not conclusive. Nothing similar appears in 2014, and of the elections from 1991 to 2014 only 1991 is significant, in the other direction. The pattern fits deletions of mostly Muslim voters, though new registrations cannot be ruled out."
     },
     {
       "key": "turnout",
@@ -192,8 +192,8 @@ const edition = {
       "layout": "theorem",
       "result": "f8_turnout",
       "takeaway": "Constituencies the BJP barely won were far more likely to have large gaps between the first turnout figures and the final counted votes.",
-      "intro": "During the first four phases of 2019, covering 373 constituencies, the Election Commission first published \"final voter turnout\" figures and later replaced them with votes-counted totals, without explanation [1, 76]. Comparing the two, turnout was revised upward in 64% of these seats. The typical gap is small - a median of 358 votes - but the largest is 57,747. A \"large\" discrepancy is one above the 95th percentile, so by construction 5% of seats qualify.",
-      "answer": "A large discrepancy is 26 to 28 percentage points more likely in constituencies the BJP barely won (Table 4). The jump is concentrated in BJP-ruled states (0.46 at the optimal bandwidth) and absent elsewhere (0.15, insignificant). The absolute discrepancy is noisier, 4.91 thousand votes (SE 5.16). An INC win margin shows no jump, and in every seat but one the revision is smaller than the win margin - pointing to changes at individual polling stations rather than a redrawing of the whole result [14]."
+      "intro": "For the 373 constituencies in the first four phases of 2019, the Election Commission first published \"final voter turnout\" and later replaced it with votes-counted totals, without explanation [1, 76]. Turnout was revised upward in 64% of seats; the median gap is 358 votes, the largest 57,747. A \"large\" discrepancy is one above the 95th percentile, so 5% of seats qualify by construction.",
+      "answer": "A large discrepancy is 26 to 28 percentage points more likely in constituencies the BJP barely won (Table 4), concentrated in BJP-ruled states (0.46 at the optimal bandwidth) and absent elsewhere (0.15, insignificant). The absolute discrepancy is noisier: 4.91 thousand votes (SE 5.16). The INC win margin shows no jump, and in all seats but one the revision is smaller than the win margin, pointing to individual polling stations rather than a redrawn result [14]."
     },
     {
       "key": "observers",
@@ -206,8 +206,8 @@ const edition = {
       "layout": "theorem",
       "result": "f9_observers",
       "takeaway": "Barely won seats were assigned more counting observers from the state civil service, who are appointed by state governments and seen as more pliable.",
-      "intro": "Counting is a moment when local results can be altered. Counting observers are civil servants posted outside their home state. About 35% come from the State Civil Service (SCS), appointed by state governments and considered more pliable than centrally appointed Indian Administrative Service officers; the Election Commission assigns observers centrally [43]. Half of constituencies had at least one SCS observer. If observers were used to help in close races, the SCS share should jump in seats the BJP barely won.",
-      "answer": "It does: the SCS share jumps by 0.24 (SE 0.14) at zero, significant at 10%, and by 0.33 (SE 0.18) in BJP-ruled states (Table 5). Within BJP-ruled states, the share of SCS observers drawn from those states rises by 0.27 (SE 0.16). The assignment fits outcomes too: in seats the BJP won, more SCS observers go with larger turnout discrepancies; in seats it lost, the link is negative (significant at 10%, Appendix Table A11). Assignment alone does not explain the jump, but it fits it where the BJP governed [70, 80]."
+      "intro": "Counting is a moment when local results can be altered. Counting observers are civil servants posted outside their home state; about 35% come from the State Civil Service (SCS), appointed by state governments and considered more pliable than centrally appointed IAS officers, though the Election Commission assigns them centrally [43]. Half of constituencies had at least one SCS observer. If observers were used to help in close races, the SCS share should jump in seats the BJP barely won.",
+      "answer": "It does: the SCS share jumps by 0.24 (SE 0.14), significant at 10%, and by 0.33 (SE 0.18) in BJP-ruled states; there the share of SCS observers drawn from those states rises by 0.27 (SE 0.16) (Table 5). The assignment fits outcomes: where the BJP won, more SCS observers go with larger turnout discrepancies, and where it lost the link is negative (significant at 10%, Appendix Table A11). Assignment alone does not explain the jump, but it fits it where the BJP governed [70, 80]."
     },
     {
       "key": "muslim",
@@ -220,7 +220,7 @@ const edition = {
       "layout": "theorem",
       "result": "f10_muslim",
       "takeaway": "In seats the BJP barely won, polling stations in high-Muslim areas show a relative BJP surge and unusually extreme vote shares - the opposite of what door-to-door campaigning predicts.",
-      "intro": "Would manipulation or campaigning help the BJP more where many Muslims live? Its support among Muslims stayed at 8% in 2014 and 2019 [90], and its workers were less likely to visit Muslim homes (Appendix Table A12), so a campaign surge should be weaker in high-Muslim areas; manipulation predicts the opposite. The paper maps over 850,000 polling stations to 3,098 assembly constituencies and estimates each one's Muslim share from a 3% voter sample using name-based prediction (97% accurate) [21].",
+      "intro": "Would manipulation or campaigning help the BJP more where many Muslims live? Its Muslim support stayed at 8% in 2014 and 2019 [90], and its workers were less likely to visit Muslim homes (Appendix Table A12), so a campaign surge should be weaker in high-Muslim areas while manipulation predicts the opposite. The paper maps over 850,000 polling stations to 3,098 assembly constituencies and estimates each one's Muslim share from a 3% voter sample by name-based prediction (97% accurate) [21].",
       "answer": "Where the BJP lost, a higher Muslim share predicts much less support; where it barely won, the penalty weakens or disappears. The interactions are positive and significant (Table 6), opposite the negative sign campaigning would produce. That pattern fits manipulation.",
       "aside": {
         "after": "That pattern fits manipulation.",
@@ -239,8 +239,8 @@ const edition = {
       "to": 380.4,
       "layout": "stack",
       "takeaway": "In close seats the BJP won, the largest polling stations show unusually lopsided BJP shares and vote counts whose digits depart from Benford's law.",
-      "intro": "The paper also looks inside individual polling stations. Call a station \"high\" if the BJP vote share there is above the 95th percentile of all stations; such stations average 90% for the BJP. In BJP-ruled states and close constituencies, stations with fewer than 800 voters look the same whether the BJP won or lost, with few high-BJP stations. Above 800 voters the paths split: in seats the BJP won, the chance a station is high rises to about 0.2; in seats it lost, it stays near 0.05. Nothing like this happens in non-BJP-ruled states (Figure A13a).",
-      "answer": "The digits point the same way. Naturally occurring vote counts tend to follow Benford's law, and each station's second digits can be compared with it using a Euclidean distance [8, 41]. In seats the BJP lost, that distance falls as stations get larger. In seats it won, it falls at first but rises again above 800 voters - the same high-turnout stations with extreme BJP shares; in non-BJP states both curves fall. In Uttar Pradesh, a shape test flags 0.13% of booths overall and 0.19% in close BJP-won seats, far below the 0.94-0.97% flagged in Russia's 2011-12 election [79], while a kurtosis measure is 30.8 against a typical 5 or less [54]. The paper warns that a Benford deviation is not proof of fraud and can occur honestly [83, 66]. Campaigns could also target large stations; still, the two patterns together favor manipulation.",
+      "intro": "The paper also looks inside individual polling stations. A station is \"high\" if the BJP vote share there exceeds the 95th percentile of all stations; such stations average 90% for the BJP. In BJP-ruled states and close constituencies, stations under 800 voters look the same whether the BJP won or lost. Above 800 the paths split: in seats the BJP won, the chance a station is high rises to about 0.2; in seats it lost it stays near 0.05. Nothing like this happens in non-BJP-ruled states (Figure A13a).",
+      "answer": "The digits point the same way. Vote counts tend to follow Benford's law, and each station's second digits can be compared with it by Euclidean distance [8, 41]. In seats the BJP lost, that distance falls as stations grow; in seats it won, it falls at first but rises above 800 voters, the same high-turnout stations with extreme BJP shares (in non-BJP states both curves fall). In Uttar Pradesh a shape test flags 0.13% of booths overall and 0.19% in close BJP-won seats, far below the 0.94-0.97% flagged in Russia's 2011-12 election [79], and a kurtosis measure is 30.8 against a typical 5 or less [54]. A Benford deviation is not proof of fraud and can occur honestly [83, 66]. Campaigns could also target large stations, but the two patterns together favor manipulation.",
       "aside": {
         "after": "can occur honestly [83, 66].",
         "ask": "Why can honest counts look strange in the second digit?",
@@ -259,8 +259,8 @@ const edition = {
       "layout": "finale",
       "result": "f11_excess",
       "takeaway": "The tests fit manipulation but do not prove it; the excess wins are too few to change the 2019 result, yet even a few would show a worrying capability.",
-      "intro": "How much does this matter for who governs? The paper is careful: these are patterns consistent with manipulation, not proof of fraud in any seat, nor of widespread tampering. Appendix Table A15 counts the \"excess\" BJP wins in close seats - the number beyond a fair split - under different cutoffs for closeness.",
-      "answer": "Depending on the cutoff there are 9 to 18 extra wins; among the 59 seats within 0.05, 41 wins imply about 11 more than an even split. The BJP won 301 seats, 31 more than the 272 needed for a majority, so even if every excess win came from manipulation the government would have been unchanged - as Kennedy would have won in 1960 without Illinois [48]. The point is not the national tally but the capability: even one stolen seat would show that incumbent manipulation is possible in a country whose Election Commission was long seen as an exception [84]. The paper links this to falling trust in the Commission and reports of similar irregularities in 2024 [78, 86, 67]."
+      "intro": "How much does this matter for who governs? These are patterns consistent with manipulation, not proof of fraud in any seat, nor of widespread tampering. Appendix Table A15 counts \"excess\" BJP wins in close seats, beyond a fair split, under different cutoffs.",
+      "answer": "Depending on the cutoff, 9 to 18 extra wins; among the 59 seats within 0.05, 41 wins imply about 11 beyond an even split. The BJP won 301 seats, 31 more than the 272 needed, so even if every excess win were manipulation the government would be unchanged, as Kennedy would have won in 1960 without Illinois [48]. The point is not the tally but the capability: one stolen seat would show incumbent manipulation is possible where the Election Commission was long seen as an exception [84]. The paper links this to falling trust in the Commission and reported 2024 irregularities [78, 86, 67]."
     }
   ],
   "results": [
