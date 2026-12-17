@@ -150,6 +150,7 @@ body.xray #paper{position:fixed;inset:0;z-index:40;animation:rise .55s var(--eas
 #spine:hover .tick{height:7px}
 .tick:hover{background:var(--g)}
 .count{font-size:12px;color:#a8a194;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:3.5em;text-align:right}
+.flip{display:none}
 .count b{font-weight:600;color:var(--ink)}
 
 /* ─── cover */
@@ -198,23 +199,33 @@ table.cmp th{font-weight:normal;font-style:italic;color:var(--muted);border-top:
 .terms dt{font-style:italic;color:var(--rubric)}
 .terms dd{margin:.15em 0 0}
 
-/* ─── small screens: the paper becomes a loupe above the scene */
+/* ─── small screens: one column, like a newspaper. The paper is a page you can
+   open (Original), not a band that permanently eats a third of the screen. */
 @media (max-width:900px){
- body{grid-template-columns:minmax(0,1fr);grid-template-rows:46px var(--ph,32svh) minmax(0,1fr) 50px;transition:grid-template-rows .7s var(--ease)}
- body.cover{--ph:0px}
- #paper{grid-row:2;grid-column:1}
+ body{grid-template-columns:minmax(0,1fr);grid-template-rows:46px minmax(0,1fr) 50px;transition:grid-template-rows .7s var(--ease);font-size:clamp(15.3px,4.23vw,17.1px);line-height:1.6;-webkit-text-size-adjust:100%}
+ #paper{display:none}
+ body.xray #paper{display:flex}
  #lens{width:100%}
- #stage,.cover #stage{grid-row:3;grid-column:1}
- #spine{grid-row:4;gap:.8em;padding:0 12px 8px}
- .gname{display:none}.ticks{gap:6px}
+ #stage,.cover #stage{grid-row:2;grid-column:1}
+ #spine{grid-row:3;gap:.8em;padding:0 10px 8px}
+ .gname,.count{display:none}.ticks{gap:6px}
  .brand,#where{display:none}
  #top{padding:0 12px}#top nav{gap:1em;margin-left:auto}
  #top nav kbd{display:none}
  #paperbar{height:32px}
- .scene{justify-content:flex-start;padding:20px 18px 40px}
- .scene h2{font-size:clamp(24px,7vw,34px)}
+ /* reading type: larger, looser, hyphenated, with air between paragraphs */
+ .scene{justify-content:flex-start;padding:18px 20px 44px}
+ .scene h2{font-size:clamp(25px,6.8vw,34px);line-height:1.1}
+ .text,.answer,.statement,.fine{hyphens:auto;text-wrap:pretty}
+ .text p+p,.answer p+p{margin-top:.85em}
+ .fine{margin-top:1.7em;font-size:.88em;line-height:1.5}
+ .equation{font-size:clamp(18px,5vw,23px);margin:.7em 0 .2em}
+ .equation .katex-display{margin:.3em 0}
  .figure canvas{height:min(56vw,280px)}
  .cover .binding{height:calc(100svh - 96px)}
+ /* page turns a thumb can hit; the ticks are progress, not the control */
+ .flip{display:flex;align-items:center;justify-content:center;flex:none;width:36px;align-self:stretch;margin-bottom:8px;font:26px/1 var(--sans);color:var(--ink);border-radius:8px}
+ .flip:active{background:#00000010}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
@@ -236,6 +247,18 @@ table.cmp th{font-weight:normal;font-style:italic;color:var(--muted);border-top:
 .statement .lead{font-style:normal;font-weight:bold;text-decoration:none;color:var(--ink)}
 .statement .lead:hover{color:var(--rubric)}
 .statement .identity{margin:.1em 0}
+/* ─── small screens: the statement as a readable extract, math at text size */
+@media (max-width:900px){
+ body{--serif:'Iowan Old Style',Charter,Georgia,'Noto Serif','Times New Roman',serif}
+ .katex{font-size:1.05em}
+ .statement{font-size:.7em;line-height:1.5;padding-left:.75em;border-left-width:2px}
+ .statement p{font-style:normal}
+ .statement .katex{font-size:1.05em}
+ .statement .identity{margin:.25em 0;font-size:.9em;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+ .statement .identity .katex-display{margin:.25em 0;text-align:left}
+ .statement .lead{font:.7em/1.4 var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--rubric);text-decoration:none}
+ .statement .lead:hover{text-decoration:underline;text-underline-offset:.2em}
+}
 .l-theorem>.equation{display:none}
 .l-theorem>.figure{order:3}.l-theorem>.controls{order:4}
 .l-theorem>.text,.l-theorem>.answer{order:6;font-size:.92em;color:#4a463d}

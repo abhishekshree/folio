@@ -248,6 +248,7 @@ function flyTo(y,instant=false){
 }
 // Point the lens at the current passage.
 function aim(instant=false,at,fresh=false){
+ if(secondOn)return // A cited statement stays in view while the paper relayouts.
  $('#return').hidden=true
  // The cover has no passage of its own; the paper opens at the top of page 1.
  if(!idx){$$('.mark.current').forEach(m=>m.classList.remove('current'));return flyTo(-36,instant)}
@@ -517,6 +518,15 @@ function buildCover(){
   art.paint?.(now,coverP)
  }})
 }
+// A display identity wider than its column is set smaller rather than cut off.
+function fitIdentities(){
+ for(const box of $$('.statement .identity')){
+  box.style.fontSize=''
+  if(box.scrollWidth<=box.clientWidth)continue
+  const size=parseFloat(getComputedStyle(box).fontSize)
+  box.style.fontSize=Math.max(12,size*box.clientWidth/box.scrollWidth*.98)+'px'
+ }
+}
 // A question or toy example that opens in place, offered right after the words in `after`.
 function withAside(s,i,html=t=>prose(citeRefs(t))){
  const a=reading[i].aside,cut=a?s.indexOf(a.after):-1
@@ -574,15 +584,17 @@ function statement(r){
 // ───────────────────────────── Spine
 function buildSpine(){
  const spine=$('#spine')
- let html='<div class="ticks">'
+ let html='<button class="flip" data-flip="prev" aria-label="Previous scene">‹</button><div class="ticks">'
  groups.forEach(([start,name],g)=>{
   const end=groups[g+1]?.[0]??chapters.length
   html+='<div class="grp" style="flex:'+(end-start)+';--g:'+partColors[g%partColors.length]+'"><span class="gname">'+name+'</span><div class="row">'
   for(let i=start;i<end;i++)html+='<button class="tick" data-to="'+i+'" data-tip-title="'+labels[i]+' · p. '+chapters[i][1]+'" data-tip="'+takeaways[i]+'" aria-label="'+labels[i]+'"></button>'
   html+='</div></div>'
  })
- html+='</div><div class="count"><span id="count"></span></div>'
+ html+='</div><button class="flip" data-flip="next" aria-label="Next scene">›</button><div class="count"><span id="count"></span></div>'
  spine.innerHTML=html
+ spine.querySelector('[data-flip=prev]').onclick=prev
+ spine.querySelector('[data-flip=next]').onclick=next
 }
 function refreshSpine(){
  $$('.tick').forEach(t=>{const i=+t.dataset.to;t.classList.toggle('current',i===idx);t.classList.toggle('read',seen.has(i)&&i!==idx)})
@@ -653,6 +665,7 @@ function go(j,{push=true,follow=true,fromPaper=false,at}={}){
  if(turning)holdWidth(scenes[j],!j)
  if(turning||fromPaper)holdThread(fromPaper?440:640)
  figures[j].resize()
+ fitIdentities()
  if(j&&!scenes[j].classList.contains('textonly'))figures[j].activate(forward)
  if(j){if(follow)passThread(()=>aim(wasCover,at,tie.away>.5));else{markPassage(false,true);holdThread(140)}}
  refreshSpine()
@@ -912,7 +925,7 @@ function boot(){
  const start=Math.min(chapters.length-1,Math.max(0,(parseInt(location.hash.slice(1))||1)-1))
  idx=-1;scenes.forEach(s=>s.hidden=true)
  idx=start;scenes[start].hidden=false;document.body.classList.toggle('cover',!start);seen.add(start)
- requestAnimationFrame(()=>{layoutPaper();figures[start].resize();if(start)figures[start].activate();aim(true);holdThread(250);refreshSpine()})
+ requestAnimationFrame(()=>{layoutPaper();figures[start].resize();fitIdentities();if(start)figures[start].activate();aim(true);holdThread(250);refreshSpine()})
  document.addEventListener('click',e=>{
   const ask=e.target.closest('.ask');if(ask)return toggleAside(ask)
   const to=e.target.closest('[data-to]')
@@ -928,8 +941,13 @@ function boot(){
   if(c){
    closeOverlay();hidePeek()
    const id=c.dataset.result
-   if(!idx){const j=Math.max(1,reading.findIndex(s=>s.result===id));go(j);setTimeout(()=>{if(idx===j)showSecond(id)},950)}
-   else showSecond(id)
+   // On a phone the paper band is gone, so a citation opens the original full-screen.
+   const open=()=>{
+    if(innerWidth<=900&&!document.body.classList.contains('xray')){toggleOriginal(true);requestAnimationFrame(()=>showSecond(id))}
+    else showSecond(id)
+   }
+   if(!idx){const j=Math.max(1,reading.findIndex(s=>s.result===id));go(j);setTimeout(()=>{if(idx===j)open()},950)}
+   else open()
    return
   }
   if(e.target.closest('#overlay')&&!e.target.closest('#sheet'))closeOverlay()
@@ -979,8 +997,8 @@ function boot(){
  // A slider keeps focus after a drag; give the arrow keys back to the reader.
  document.addEventListener('pointerup',e=>{if(e.target.matches?.('input[type=range]'))setTimeout(()=>e.target.blur(),0)})
  addEventListener('hashchange',()=>{const j=(parseInt(location.hash.slice(1))||1)-1;if(j!==idx)go(j,{push:false})})
- addEventListener('resize',()=>{layoutPaper();figures[idx].resize()})
- document.fonts.ready.then(()=>{layoutPaper();figures[idx].resize()})
+ addEventListener('resize',()=>{layoutPaper();figures[idx].resize();fitIdentities()})
+ document.fonts.ready.then(()=>{layoutPaper();figures[idx].resize();fitIdentities()})
  new ResizeObserver(()=>{layoutPaper();figures[idx]?.resize()}).observe($('#lens'))
  new ResizeObserver(()=>figures[idx]?.resize()).observe($('#stage'))
  let last=performance.now()
